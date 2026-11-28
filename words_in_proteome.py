@@ -18,15 +18,17 @@ def read_sequences(filename):
                 sequences[x]=sequences[x]+line.strip()
     return sequences
 
-def search_words_in_proteome(words, proteomes):
+def search_words_in_proteome(words, proteomes,filename):
     d={}
-    for word in words:
-        c=0
-        for proteome, sequence in proteomes.items():
-            if word in sequence:
-                c+=1
-        d[word]=c
-        print(word," found in ",c," sequences")
+    with open(filename,"a+") as f:
+        for word in words:
+            c=0
+            for proteome, sequence in proteomes.items():
+                if word in sequence:
+                    c+=1
+            d[word]=c
+            #print(word," found in ",c," sequences")
+            f.write(word+" found in "+str(c)+" sequences \n")
     return d
 
 def find_most_frequent_word(dict):
@@ -36,16 +38,17 @@ def find_most_frequent_word(dict):
         if value>m:
             m=value
             w=key
-    print(w+" found in  "+str(m)+" sequences")
-    return m
+    return m ,w
 
-def nbr_occurences_in_proteome(words, proteomes):
+def occurence_nbr_in_proteome(words, proteomes,filename):
     d={}
-    for word in words:
-        occ=0
-        for proteome, sequence in proteomes.items():
-            occ=occ+sequence.count(word):
-            
-        d[word]=occ
-        print(word," found in ",occ," times in sequences")
+    with open(filename, "a+") as f:
+        for word in words:
+            occ=0
+            for proteome, sequence in proteomes.items():
+                occ=occ+sequence.count(word)
+
+            d[word]=occ
+            #print(word," found in ",occ," times in sequences")
+            f.write(word + " found " + str(occ) + " times in sequences \n")
     return d
