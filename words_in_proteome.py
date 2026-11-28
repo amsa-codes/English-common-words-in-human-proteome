@@ -18,9 +18,9 @@ def read_sequences(filename):
                 sequences[x]=sequences[x]+line.strip()
     return sequences
 
-def search_words_in_proteome(words, proteomes,filename):
+def search_words_in_proteome(words, proteomes):
     d={}
-    with open(filename,"a+") as f:
+    with open("n_words_in_proteome.txt","w") as f:
         for word in words:
             c=0
             for proteome, sequence in proteomes.items():
@@ -40,9 +40,9 @@ def find_most_frequent_word(dict):
             w=key
     return m ,w
 
-def occurence_nbr_in_proteome(words, proteomes,filename):
+def occurence_nbr_in_proteome(words, proteomes):
     d={}
-    with open(filename, "a+") as f:
+    with open("occurence_nbr_in_proteome.txt", "w") as f:
         for word in words:
             occ=0
             for proteome, sequence in proteomes.items():
