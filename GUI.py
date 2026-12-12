@@ -47,6 +47,7 @@ entry.pack(pady=5)
 tk.Button(root, text="Search", command=search).pack(pady=5)
 tk.Button(root, text="Search number of proteome sequences", command=search_number).pack(pady=5)
 tk.Button(root, text="Search occurrence in proteome", command=search_occurrence).pack(pady=5)
+tk.Button(root, text="Show most frequent word", command=lambda: result_label.config(text=f"The most frequent word is {main.find_most_frequent_word(main.D)[1]} with {main.find_most_frequent_word(main.D)[0]} occurrences")).pack(pady=5)
 
 result_label = tk.Label(root, text="")
 result_label.pack(pady=10)
