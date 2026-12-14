@@ -36,6 +36,9 @@ def search_occurrence():
         result_label.config(text=f"{word} did not appear in any sequence")
     else :
         result_label.config(text=f"{word} was found in {main.DO[word]} times in sequences")
+def show_most_frequent_word():
+    mo, wo = main.words_in_proteome.find_most_frequent_word(main.DO)
+    result_label.config(text=f"The most frequent word is {wo} with {mo} occurrences")
 root = tk.Tk()
 root.title("Proteome")
 root.geometry("400x300")
@@ -47,6 +50,7 @@ entry.pack(pady=5)
 tk.Button(root, text="Search", command=search).pack(pady=5)
 tk.Button(root, text="Search number of proteome sequences", command=search_number).pack(pady=5)
 tk.Button(root, text="Search occurrence in proteome", command=search_occurrence).pack(pady=5)
+tk.Button(root, text="Show most frequent word", command=show_most_frequent_word).pack(pady=5)
 
 result_label = tk.Label(root, text="")
 result_label.pack(pady=10)
