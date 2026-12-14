@@ -14,7 +14,7 @@ log_file.write(P["O95139"])
 
 D=words_in_proteome.search_words_in_proteome(W,P)
 m , w =words_in_proteome.find_most_frequent_word(D)
-log_file.write(w+" found in  "+str(m)+" sequences")
+log_file.write("\n"+w+" found in  "+str(m)+" sequences \n")
 log_file.write("the percentage of proteome sequences containing this word : "+str( m/len(P)*100)+"\n")
 
 DO=words_in_proteome.occurence_nbr_in_proteome(W,P)
